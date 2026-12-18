@@ -25,18 +25,9 @@ T = feedback(Dc*G,H);
 
 Stable = isstable(T)
 ClosedLoopPoles = pole(T)
-Info = stepinfo(T)
-Overshoot = Info.Overshoot
-SettlingTime_ms = 1000*Info.SettlingTime
-RiseTime_ms = 1000*Info.RiseTime
-SS_Error_mV = 3000*abs(1-dcgain(T))
-
-% Stability margins
 
 [GM,PM,Wcg,Wcp] = margin(Loop);
-
 GM_dB = 20*log10(GM)
-
 PhaseMargin = PM
 
 GainCrossover = Wcp

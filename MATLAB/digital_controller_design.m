@@ -25,12 +25,11 @@ fs_min = 10*BW/(2*pi)
 fs = 2000
 Ts = 1/fs
 
-% Tustin discretization
+% Tustin
 
 Dc_digital = c2d(Dc,Ts,'tustin')
 [b,a] = tfdata(Dc_digital,'v')
 
-% Sampled plant and sensing path
 
 Gd = c2d(G,Ts,'zoh');
 Pd = c2d(G*H,Ts,'zoh');
